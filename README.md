@@ -27,3 +27,12 @@ Sitio público comercial de **Aesteros** («Percepción, comparada»), con su ar
 cd fuente && python3 build.py
 npx -y pagefind --site sitio && cp -r sitio/pagefind .
 ```
+
+## Blog en Sanity
+
+Vercel ejecuta `npm run build`. El build consulta los artículos publicados (`blogPost`), genera el HTML y vuelve a indexar las rutas públicas con Pagefind. Vercel aporta `SANITY_API_PROJECT_ID`, `SANITY_API_DATASET` y, para lectura autenticada, `SANITY_API_READ_TOKEN`. Studio usa `SANITY_STUDIO_PROJECT_ID` y `SANITY_STUDIO_DATASET`. La web pública no necesita el token de escritura.
+
+- **Edición:** abre `/studio`. Autoriza el origen del despliegue en Sanity → API → CORS origins con **Allow credentials** para que Studio pueda iniciar sesión. También puedes usar `npm run dev --workspace studio` y abrir la ruta `/studio` en el servidor local.
+- **Piloto:** `studio/piloto.ndjson` contiene el artículo «Cómo leer un mapa de atención sin engañarte» como borrador. Para importarlo, ejecuta `npm exec -- sanity dataset import piloto.ndjson production --missing` desde `studio/` con una sesión de Sanity autorizada. Revisa y publica el borrador desde Studio. Conserva el slug para mantener su URL. La compilación usa la versión de Sanity cuando está publicada. Durante el piloto, la versión del repositorio vuelve a mostrarse si se despublica el artículo migrado.
+- **Prueba local sin credenciales:** ejecuta `npm ci` y `node scripts/build-blog.mjs studio/piloto.ndjson`. La salida está en `build/`. Vercel siempre consulta Sanity y rechaza los archivos de prueba.
+- **Actualización automática:** crea un **Deploy Hook** de Vercel para la rama que desees actualizar. Usa su URL como destino de un webhook de Sanity que se dispare al crear, actualizar o eliminar documentos publicados del tipo `blogPost`. Filtro GROQ: `_type == "blogPost" && !(_id in path("drafts.**")) && !(_id in path("versions.**"))`. La URL del Deploy Hook concede permiso para iniciar una compilación y debe mantenerse dentro de la configuración del webhook.

@@ -1,5 +1,16 @@
 {
   "dependencies": {
     "@vercel/speed-insights": "^2.1.0"
+  },
+  "devDependencies": {
+    "@portabletext/to-html": "^5.0.3",
+    "pagefind": "^1.6.0",
+    "parse5": "^8.1.1"
+  },
+  "workspaces": [
+    "studio"
+  ],
+  "scripts": {
+    "build": "node scripts/build-blog.mjs && npm run build --workspace studio"
   }
 }
