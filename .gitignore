@@ -50,3 +50,6 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+
+# Sanity Studio
+/studio/.sanity/
