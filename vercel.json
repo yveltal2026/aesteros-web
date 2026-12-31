@@ -1,14 +1,21 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/studio/structure/:path*", "destination": "/studio/index.html" }
+  ],
   "redirects": [
     { "source": "/hablemos", "destination": "/demo", "permanent": false }
   ],
   "headers": [
+    {
+      "source": "/studio/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
     {
       "source": "/(.*)",
       "headers": [
