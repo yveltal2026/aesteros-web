@@ -303,6 +303,12 @@ for base_dir in (ROOT_DIR, os.path.join(ROOT_DIR,'sitio')):
 html=f'''<!DOCTYPE html>
 <html lang="es" data-view="inicio" data-mode="main">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NC9H2MLC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
