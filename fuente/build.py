@@ -275,7 +275,7 @@ DEMOV=f'<section class="view dk" id="v-demo" hidden><div class="demov">{demo_ask
 VIEWS2=UNI+AGE+EMP+PLA+BLO+ARTS+GLO+NOV+AYU+PARV+GGRA+GINI+DEMOV+ENT+LEG
 
 ROOT_DIR=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
-SITE_URL='https://aesteros.com'
+SITE_URL='https://www.aesteros.com'
 OG_IMG=f'{SITE_URL}/redes/aesteros-portada-facebook-oscuro.jpg'
 
 ROWS=[]

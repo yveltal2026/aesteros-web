@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /entrar
 
-Sitemap: https://aesteros.com/sitemap.xml
+Sitemap: https://www.aesteros.com/sitemap.xml
